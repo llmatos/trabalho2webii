@@ -1,0 +1,166 @@
+
+<%- include('includes/header.ejs') %>
+
+
+    <main class="max-w-6xl mx-auto px-4 py-6">
+        <!-- Filters / Toolbar (static) -->
+        <form action="/users/lista" method="get">
+            <section class="mb-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                <div class="relative">
+
+
+                    <input type="text" name="busca" placeholder="Search users..."
+                        class="w-full rounded-2xl border border-gray-300 bg-white px-4 py-2.5 text-sm focus:outline-none focus:ring-4 focus:ring-gray-200" />
+
+
+
+                    <div class="pointer-events-none absolute inset-y-0 right-3 flex items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
+                            class="size-4 text-gray-500">
+                            <path fill-rule="evenodd"
+                                d="M10.5 3.75a6.75 6.75 0 1 1 0 13.5 6.75 6.75 0 0 1 0-13.5Zm0 1.5a5.25 5.25 0 1 0 0 10.5 5.25 5.25 0 0 0 0-10.5Zm8.03 13.28a.75.75 0 1 1-1.06 1.06l-3.25-3.25a.75.75 0 0 1 1.06-1.06l3.25 3.25Z"
+                                clip-rule="evenodd" />
+                        </svg>
+                    </div>
+                </div>
+                <select name="role"
+                    class="rounded-2xl border border-gray-300 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-4 focus:ring-gray-200">
+                    <option value="">All Roles</option>
+                    <option value="admin">Admin</option>
+                    <option value="manager">Manager</option>
+                    <option value="editor">Editor</option>
+                    <option value="viewer">Viewer</option>
+                </select>
+                <select name="status"
+                    class="rounded-2xl border border-gray-300 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-4 focus:ring-gray-200">
+                    <option value="">Any Status</option>
+                    <option value="active">Active</option>
+                    <option value="invited">Invited</option>
+                    <option value="suspended">Suspended</option>
+                </select>
+
+
+                <select name="sort"
+                    class="rounded-2xl border border-gray-300 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-4 focus:ring-gray-200">
+                    <option value="">Sort: Any</option>
+                    <option value="newest">Sort: Newest</option>
+                    <option value="oldest">Sort: Oldest</option>
+                    <option value="az">Sort: A → Z</option>
+                    <option value="za">Sort: Z → A</option>
+                </select>
+                <button type="submit"
+                    class="inline-flex items-center gap-2 rounded-xl bg-black text-white px-3 py-2 text-sm font-medium hover:bg-gray-800">Filtrar</button>
+            </section>
+        </form>
+        <!-- Users Table -->
+        <section class="bg-white border rounded-2xl shadow-sm">
+            <div class="overflow-x-auto rounded-2xl">
+                <table class="min-w-full text-left align-middle">
+                    <thead class="bg-gray-50 text-xs uppercase tracking-wider text-gray-500">
+                        <tr>
+                            <th class="px-4 py-3">User</th>
+                            <th class="px-4 py-3">Email</th>
+                            <th class="px-4 py-3">Role</th>
+                            <th class="px-4 py-3">Status</th>
+                            <th class="px-4 py-3">Created</th>
+                            <th class="px-4 py-3 text-right">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-100">
+
+                        <% dadosFiltrados.forEach(user=> { %>
+
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-4 py-3">
+                                    <div class="flex items-center gap-3">
+                                        <span
+                                            class="inline-flex size-9 items-center justify-center rounded-full bg-indigo-100 text-indigo-700 text-sm font-semibold">VM</span>
+                                        <div>
+                                            <div class="font-medium">
+                                                <%= user.name %>
+                                            </div>
+                                            <div class="text-xs text-gray-500">
+                                                <%= user.username%>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-4 py-3">
+                                    <%= user.email%>
+                                </td>
+                                <td class="px-4 py-3">
+                                    <span
+                                        class="inline-flex items-center rounded-full bg-gray-100 px-2.5 py-1 text-xs font-medium">
+                                        <%= user.role%>
+                                    </span>
+                                </td>
+                                <td class="px-4 py-3">
+                                    <span class="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium
+                    <% if (user.status == 'ACTIVE') { %>
+                      bg-green-100
+                    <% } else if (user.status == 'INACTIVE') { %>
+                      bg-gray-100
+                    <% } else { %>
+                      bg-orange-100
+                    <% } %>
+                    ">
+                                        <%= user.status %>
+                                    </span>
+                                </td>
+                                <td class="px-4 py-3 text-sm text-gray-600">
+                                    <%=user.createdAt%>
+                                </td>
+                                <td class="px-4 py-3">
+                                    <div class="flex items-center justify-end gap-2">
+                                        <a href='/users/editar/<%= user.id%>'
+                                            class="rounded-xl border px-3 py-1.5 text-sm hover:bg-gray-100">Edit</a>
+                                        <form action="/users/delete/<%= user.id%>" method="post">
+                                             <button class="rounded-xl bg-red-50 px-3 py-1.5 text-sm text-red-700 hover:bg-red-100" type="submit">Delete</button>
+                                        </form>
+                                          
+                                            
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <% }) %>
+
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Pagination (static) -->
+            <div class="flex items-center justify-between px-4 py-3 border-t bg-gray-50">
+                <p class="text-sm text-gray-600">Showing <span class="font-medium">
+                        <%=userInicial<1?1:userInicial%>–<%=userFinal<totalUsuarios?userFinal:totalUsuarios%>
+                    </span> of <span class="font-medium">
+                        <%= totalUsuarios %>
+                    </span> users</p>
+                <nav class="inline-flex items-center gap-1">
+                    <%if(paginaAtual> 1) { %> <a
+                            href="/users/lista/?page=<%=paginaAtual - 1 %>&busca=<%= filtros.busca || '' %>&role=<%= filtros.role || '' %>&status=<%= filtros.status || '' %>&sort=<%= filtros.sort || '' %>"
+                            class="rounded-xl border px-3 py-1.5 text-sm hover:bg-gray-100">Previous</a>
+
+                        <% } %>
+                            <%for(let i=1; i<=totalDePaginas; i++) { %>
+                                <a href="/users/lista/?page=<%=i%>&busca=<%= filtros.busca || '' %>&role=<%= filtros.role || '' %>&status=<%= filtros.status || '' %>&sort=<%= filtros.sort || '' %>"
+                                    class="rounded-xl px-3 py-1.5 text-sm <%if (i === paginaAtual) { %> bg-black text-white <%} else {%> hover:bg-gray-100<%}%>">
+                                    <%= i%>
+                                </a>
+                                <% } %>
+
+                                    <%if(paginaAtual < totalDePaginas) { %> <a
+                                            href="/users/lista/?page=<%=paginaAtual + 1 %>&busca=<%= filtros.busca || '' %>&role=<%= filtros.role || '' %>&status=<%= filtros.status || '' %>&sort=<%= filtros.sort || '' %>"
+                                            class="rounded-xl border px-3 py-1.5 text-sm hover:bg-gray-100">Next</a>
+                                        <% } %>
+                </nav>
+            </div>
+        </section>
+
+      <%- include('includes/footer.ejs') %>
+
+
+
+    </main>
+
+ 

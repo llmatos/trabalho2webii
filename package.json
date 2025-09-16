@@ -1,0 +1,20 @@
+{
+  "name": "aula03",
+  "version": "1.0.0",
+  "description": "aula",
+  "main": "app.js",
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch src/app.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@js-temporal/polyfill": "^0.5.1",
+    "csv-writer": "^1.6.0",
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "ngrok": "^5.0.0-beta.2"
+  }
+}

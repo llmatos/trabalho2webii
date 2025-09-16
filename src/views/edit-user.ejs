@@ -1,0 +1,69 @@
+<%- include('includes/header.ejs') %>
+<section class="max-w-6xl mx-auto px-4 py-6">
+    <div class="grid gap-4 md:grid-cols-2">
+        <div class="md:col-span-2 bg-white border rounded-2xl p-5 shadow-sm">
+            <h2 class="text-lg font-semibold mb-4">Edit User</h2>
+            <form action="/users/editar/<%=user.id%>" method="POST" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm text-gray-600 mb-1">Id</label>
+                
+                    <input type="text" name="id" value="<%= user.id %>"
+                        class="w-full rounded-xl border border-gray-300 bg-white px-3 py-2 focus:outline-none focus:ring-4 focus:ring-gray-200"  readonly/>
+                </div>
+                
+                <div>
+                    <label class="block text-sm text-gray-600 mb-1">Username</label>
+                    <input type="text" name="username" value="<%= user.username%>"
+                        class="w-full rounded-xl border border-gray-300 bg-white px-3 py-2 focus:outline-none focus:ring-4 focus:ring-gray-200"
+                        placeholder="Jane Doe" />
+                </div>
+                <div>
+                    <label class="block text-sm text-gray-600 mb-1">Name</label>
+                
+                    <input type="text" name="name" value="<%= user.name %>"
+                        class="w-full rounded-xl border border-gray-300 bg-white px-3 py-2 focus:outline-none focus:ring-4 focus:ring-gray-200" />
+                </div>
+                <div>
+                    <label class="block text-sm text-gray-600 mb-1">Email</label>
+                    <input type="email" name="email" value="<%= user.email%>"
+                        class="w-full rounded-xl border border-gray-300 bg-white px-3 py-2 focus:outline-none focus:ring-4 focus:ring-gray-200"
+                        placeholder="jane@example.com" />
+                </div>
+                <div>
+                    <label class="block text-sm text-gray-600 mb-1">Role</label>
+                    <select name="role" value="<%= user.role%>"
+                        class="w-full rounded-xl border border-gray-300 bg-white px-3 py-2 focus:outline-none focus:ring-4 focus:ring-gray-200">
+                        <option  <% if (user.role === 'Viewer') { %>selected<% } %>>Viewer</option>
+                        <option <% if (user.role === 'Editor') { %> selected<% } %>>Editor</option>
+                        <option <% if (user.role === 'Manager') { %> selected<% } %>>Manager</option>
+                        <option <% if (user.role === 'Admin') { %> selected<% } %>>Admin</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm text-gray-600 mb-1">Status</label>
+                    <select name="status"
+                        class="w-full rounded-xl border border-gray-300 bg-white px-3 py-2 focus:outline-none focus:ring-4 focus:ring-gray-200">
+                        <option <% if (user.status === 'Active') { %>selected<% } %>>Active</option>
+                        <option <% if (user.status === 'Invited') { %>selected<% } %>>Invited</option>
+                        <option <% if (user.status === 'Suspended') { %>selected<% } %>>Suspended</option>
+                    </select>
+                </div>
+                  <div>
+                    <label class="block text-sm text-gray-600 mb-1">Created At</label>
+                    <input type="text" name="createdAt" value="<%= user.createdAt%>"
+                        class="w-full rounded-xl border border-gray-300 bg-white px-3 py-2 focus:outline-none focus:ring-4 focus:ring-gray-200"
+                        placeholder="Jane Doe" readonly/>
+                </div>
+              
+                <div class="sm:col-span-2 flex items-center justify-end gap-2 pt-2">
+                    <a href="/users/lista"
+                        class="rounded-xl border px-4 py-2 text-sm hover:bg-gray-50">Cancel</a>
+                    <button type="submit" class="rounded-xl bg-black text-white px-4 py-2 text-sm">Save</button>
+                </div>
+            </form>
+        </div>
+
+    </div>
+</section>
+
+<%- include('includes/footer.ejs') %>
