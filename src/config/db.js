@@ -1,3 +1,4 @@
+import { Temporal } from "@js-temporal/polyfill";
 const db = [
     {
         id: 1,
@@ -116,11 +117,34 @@ const db = [
         email: "diego.summer@aluno.riogrande.ifrs.edu.br",
         createdAt: "2020-03-20"
     }
+    
 
 ]
 
-export function select(filter) {
-    return [...db];
+export function select(busca, role, status, sort) {
+    let dadosFiltrados = [...db];
+    if (busca) {
+        dadosFiltrados = dadosFiltrados.filter(user => user.name.toLowerCase().includes(busca.toLowerCase()));
+    }
+    if (role) {
+        dadosFiltrados = dadosFiltrados.filter(user => user.role.toLowerCase().includes(role.toLowerCase()));
+    }
+    if (status) {
+        dadosFiltrados = dadosFiltrados.filter(user => user.status.toLowerCase().includes(status.toLowerCase()));
+    }
+    let dadosOrdenados = [...dadosFiltrados];
+    if (sort === 'az') {
+        dadosOrdenados = dadosOrdenados.sort((a, b) => a.name.localeCompare(b.name));
+    } else if (sort === 'za') {
+        dadosOrdenados = dadosOrdenados.sort((a, b) => b.name.localeCompare(a.name));
+    } else if (sort === 'newest') {
+        dadosOrdenados = dadosOrdenados.sort((a, b) => Temporal.PlainDate.compare(b.createdAt, a.createdAt));
+    } else if (sort === 'oldest') {
+        dadosOrdenados = dadosOrdenados.sort((a, b) => Temporal.PlainDate.compare(a.createdAt, b.createdAt));
+    }
+
+
+    return [...dadosOrdenados];
 }
 
 export function inserir(aluno) {

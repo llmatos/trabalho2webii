@@ -69,12 +69,16 @@
                     <tbody class="divide-y divide-gray-100">
 
                         <% dadosFiltrados.forEach(user=> { %>
-
+                           <% let inicial = user.name.split(" "); %>
+                            <% let primeiraLetra = inicial[0].at(0);%>
+                            <% let tamanho = inicial.length;%>
+                            <% let segundaLetra = inicial[tamanho-1].at(0);%>
+                            <% let iniciais = (primeiraLetra+segundaLetra).toUpperCase();%>
                             <tr class="hover:bg-gray-50">
                                 <td class="px-4 py-3">
                                     <div class="flex items-center gap-3">
                                         <span
-                                            class="inline-flex size-9 items-center justify-center rounded-full bg-indigo-100 text-indigo-700 text-sm font-semibold">VM</span>
+                                            class="inline-flex size-9 items-center justify-center rounded-full bg-indigo-100 text-indigo-700 text-sm font-semibold"><%= iniciais%></span>
                                         <div>
                                             <div class="font-medium">
                                                 <%= user.name %>
@@ -132,7 +136,7 @@
             <!-- Pagination (static) -->
             <div class="flex items-center justify-between px-4 py-3 border-t bg-gray-50">
                 <p class="text-sm text-gray-600">Showing <span class="font-medium">
-                        <%=userInicial<1?1:userInicial%>–<%=userFinal<totalUsuarios?userFinal:totalUsuarios%>
+                        <%=userInicial<1?1:userInicial+1%>–<%=userFinal<totalUsuarios?userFinal:totalUsuarios%>
                     </span> of <span class="font-medium">
                         <%= totalUsuarios %>
                     </span> users</p>
@@ -147,7 +151,7 @@
                                     class="rounded-xl px-3 py-1.5 text-sm <%if (i === paginaAtual) { %> bg-black text-white <%} else {%> hover:bg-gray-100<%}%>">
                                     <%= i%>
                                 </a>
-                                <% } %>
+                                <% } %> 
 
                                     <%if(paginaAtual < totalDePaginas) { %> <a
                                             href="/users/lista/?page=<%=paginaAtual + 1 %>&busca=<%= filtros.busca || '' %>&role=<%= filtros.role || '' %>&status=<%= filtros.status || '' %>&sort=<%= filtros.sort || '' %>"

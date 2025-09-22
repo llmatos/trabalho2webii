@@ -10,32 +10,14 @@ export function mostraListaUsuarios(req, res) {
     const itensPorPagina = 5;
     const paginaAtual = +req.query.page || 1;
 
-    let dadosFiltrados = select();
-    if (busca) {
-        dadosFiltrados = dadosFiltrados.filter(user => user.name.toLowerCase().includes(busca.toLowerCase()));
-    }
-    if (role) {
-        dadosFiltrados = dadosFiltrados.filter(user => user.role.toLowerCase().includes(role.toLowerCase()));
-    }
-    if (status) {
-        dadosFiltrados = dadosFiltrados.filter(user => user.status.toLowerCase().includes(status.toLowerCase()));
-    }
-    let dadosOrdenados = [...dadosFiltrados];
-    if (sort === 'az') {
-        dadosOrdenados = dadosOrdenados.sort((a, b) => a.name.localeCompare(b.name));
-    } else if (sort === 'za') {
-        dadosOrdenados = dadosOrdenados.sort((a, b) => b.name.localeCompare(a.name));
-    } else if (sort === 'newest') {
-        dadosOrdenados = dadosOrdenados.sort((a, b) => Temporal.PlainDate.compare(b.createdAt, a.createdAt));
-    } else if (sort === 'oldest') {
-        dadosOrdenados = dadosOrdenados.sort((a, b) => Temporal.PlainDate.compare(a.createdAt, b.createdAt));
-    }
+    let dadosOrdenados = select(busca, role, status, sort);
+    
 
     const totalUsers = dadosOrdenados.length;
     const totalPaginas = Math.ceil(totalUsers / itensPorPagina);
     const skip = (paginaAtual - 1) * itensPorPagina;
     const dadosPaginados = dadosOrdenados.slice(skip, skip + itensPorPagina)
-    const userInicial = skip || 1;
+    const userInicial = skip;
     const userFinal = skip+itensPorPagina;
 
     res.render('users-lista', {
@@ -102,7 +84,7 @@ export function deleteUser(req, res) {
 
 export async function exportUsers(req, res) {
     const users = select();
-    const filePath = './usuarios-exportados.cvs';
+    const filePath = './usuarios-exportados.csv';
 
     const csvWriter = createObjectCsvWriter({
         path: filePath,
