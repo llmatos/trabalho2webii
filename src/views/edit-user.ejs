@@ -52,8 +52,14 @@
                     <label class="block text-sm text-gray-600 mb-1">Created At</label>
                     <input type="text" name="createdAt" value="<%= user.createdAt%>"
                         class="w-full rounded-xl border border-gray-300 bg-white px-3 py-2 focus:outline-none focus:ring-4 focus:ring-gray-200"
-                        placeholder="Jane Doe" readonly/>
+                        placeholder="created at" readonly/>
                 </div>
+                <div>
+                        <label class="block text-sm text-gray-600 mb-1">Password</label>
+                        <input type="password" name="password"
+                            class="w-full rounded-xl border border-gray-300 bg-white px-3 py-2 focus:outline-none focus:ring-4 focus:ring-gray-200"
+                            placeholder="••••••••" />
+                    </div>
               
                 <div class="sm:col-span-2 flex items-center justify-end gap-2 pt-2">
                     <a href="/users/lista"

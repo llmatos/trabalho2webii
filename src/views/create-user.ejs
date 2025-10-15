@@ -1,48 +1,54 @@
 <%- include('includes/header.ejs')%>
-<section  class="max-w-6xl mx-auto px-4 py-6">
-    <div class="grid gap-4 md:grid-cols-2">
-        <div class="md:col-span-2 bg-white border rounded-2xl p-5 shadow-sm">
-            <h2 class="text-lg font-semibold mb-4">Create / Edit User</h2>
-            <form action="criar" method="POST" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <section class="max-w-6xl mx-auto px-4 py-6">
+        <div class="grid gap-4 md:grid-cols-2">
+            <div class="md:col-span-2 bg-white border rounded-2xl p-5 shadow-sm">
+                <h2 class="text-lg font-semibold mb-4">Create / Edit User</h2>
+                <form action="criar" method="POST" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 
-                <div>
-                    <label class="block text-sm text-gray-600 mb-1">Full Name</label>
-                    <input type="text" name="name"
-                        class="w-full rounded-xl border border-gray-300 bg-white px-3 py-2 focus:outline-none focus:ring-4 focus:ring-gray-200"
-                        placeholder="Jane Doe" />
-                </div>
-                <div>
-                    <label class="block text-sm text-gray-600 mb-1">Username</label>
-                    <input type="text" name="username"
-                        class="w-full rounded-xl border border-gray-300 bg-white px-3 py-2 focus:outline-none focus:ring-4 focus:ring-gray-200"
-                        placeholder="Jane Doe" />
-                </div>
-                <div>
-                    <label class="block text-sm text-gray-600 mb-1">Email</label>
-                    <input type="email" name="email"
-                        class="w-full rounded-xl border border-gray-300 bg-white px-3 py-2 focus:outline-none focus:ring-4 focus:ring-gray-200"
-                        placeholder="jane@example.com" />
-                </div>
-                <div>
-                    <label class="block text-sm text-gray-600 mb-1">Role</label>
-                    <select name="role"
-                        class="w-full rounded-xl border border-gray-300 bg-white px-3 py-2 focus:outline-none focus:ring-4 focus:ring-gray-200">
-                        <option>Viewer</option>
-                        <option>Editor</option>
-                        <option>Manager</option>
-                        <option>Admin</option>
-                    </select>
-                </div>
-                <div>
-                    <label class="block text-sm text-gray-600 mb-1">Status</label>
-                    <select name="status"
-                        class="w-full rounded-xl border border-gray-300 bg-white px-3 py-2 focus:outline-none focus:ring-4 focus:ring-gray-200">
-                        <option>Active</option>
-                        <option>Invited</option>
-                        <option>Suspended</option>
-                    </select>
-                </div>
-                <!-- <div>
+                    <div>
+                        <label class="block text-sm text-gray-600 mb-1">Full Name</label>
+                        <input type="text" name="name"
+                            class="w-full rounded-xl border border-gray-300 bg-white px-3 py-2 focus:outline-none focus:ring-4 focus:ring-gray-200"
+                            placeholder="Jane Doe" />
+                    </div>
+                    <div>
+                        <label class="block text-sm text-gray-600 mb-1">Username</label>
+                        <input type="text" name="username"
+                            class="w-full rounded-xl border border-gray-300 bg-white px-3 py-2 focus:outline-none focus:ring-4 focus:ring-gray-200"
+                            placeholder="Jane Doe" />
+                    </div>
+                    <div>
+                        <label class="block text-sm text-gray-600 mb-1">Email</label>
+                        <input type="email" name="email"
+                            class="w-full rounded-xl border border-gray-300 bg-white px-3 py-2 focus:outline-none focus:ring-4 focus:ring-gray-200"
+                            placeholder="jane@example.com" />
+                    </div>
+                    <div>
+                        <label class="block text-sm text-gray-600 mb-1">Role</label>
+                        <select name="role"
+                            class="w-full rounded-xl border border-gray-300 bg-white px-3 py-2 focus:outline-none focus:ring-4 focus:ring-gray-200">
+                            <option>Viewer</option>
+                            <option>Editor</option>
+                            <option>Manager</option>
+                            <option>Admin</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm text-gray-600 mb-1">Status</label>
+                        <select name="status"
+                            class="w-full rounded-xl border border-gray-300 bg-white px-3 py-2 focus:outline-none focus:ring-4 focus:ring-gray-200">
+                            <option>Active</option>
+                            <option>Invited</option>
+                            <option>Suspended</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm text-gray-600 mb-1">Password</label>
+                        <input type="password" name="password"
+                            class="w-full rounded-xl border border-gray-300 bg-white px-3 py-2 focus:outline-none focus:ring-4 focus:ring-gray-200"
+                            placeholder="••••••••" />
+                    </div>
+                    <!-- <div>
                 <label class="block text-sm text-gray-600 mb-1">Password</label>
                 <input type="password" class="w-full rounded-xl border border-gray-300 bg-white px-3 py-2 focus:outline-none focus:ring-4 focus:ring-gray-200" placeholder="••••••••" />
               </div>
@@ -50,13 +56,13 @@
                 <label class="block text-sm text-gray-600 mb-1">Confirm Password</label>
                 <input type="password" class="w-full rounded-xl border border-gray-300 bg-white px-3 py-2 focus:outline-none focus:ring-4 focus:ring-gray-200" placeholder="••••••••" />
               </div> -->
-                <div class="sm:col-span-2 flex items-center justify-end gap-2 pt-2">
-                    <a href="/users/lista" class="rounded-xl border px-4 py-2 text-sm hover:bg-gray-50">Cancel</a>
-                    <button type="submit" class="rounded-xl bg-black text-white px-4 py-2 text-sm">Save</button>
-                </div>
-            </form>
-        </div>
+                    <div class="sm:col-span-2 flex items-center justify-end gap-2 pt-2">
+                        <a href="/users/lista" class="rounded-xl border px-4 py-2 text-sm hover:bg-gray-50">Cancel</a>
+                        <button type="submit" class="rounded-xl bg-black text-white px-4 py-2 text-sm">Save</button>
+                    </div>
+                </form>
+            </div>
 
-    </div>
-</section>
-<%- include('includes/footer.ejs') %>
+        </div>
+    </section>
+    <%- include('includes/footer.ejs') %>

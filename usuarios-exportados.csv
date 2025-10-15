@@ -1,0 +1,4 @@
+ID,NAME,EMAIL,ROLE,STATUS,CREATEDAT
+0,vini,vini@gmail.com,Admin,Active,
+1,jose,jose@gmail.com,viewer,invited,
+2,Diego Summer,diego@gmail.com,Editor,Invited,
