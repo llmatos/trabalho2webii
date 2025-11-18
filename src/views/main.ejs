@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pinterest Clone</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+</head>
+
+<body class="bg-gray-50">
+
+  <nav class="flex items-center justify-between px-6 py-4 bg-white shadow">
+    <div class="text-2xl font-bold text-red-500">MyPins</div>
+    <div class="space-x-4">
+      <a href="/auth/logout" class="text-gray-700 hover:text-red-500">Logout</a>
+      <a href="/images/publish"
+        class="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition">Publish</a>
+    </div>
+
+  </nav>
+
+  <main class="p-6">
+    <h1 class="text-3xl font-bold text-gray-800 mb-6">Explore Pins</h1>
+    <form action="/images/main" method="get">
+      <section class="mb-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        <div class="relative">
+        <select name="sort"
+          class="rounded-2xl border border-gray-300 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-4 focus:ring-gray-200">
+          <option value="">Sort: Any</option>
+          <option value="newest">Sort: Newest</option>
+          <option value="oldest">Sort: Oldest</option>
+          <option value="most">Most Liked</option>
+          <option value="least">Least Liked</option>
+        </select>
+        <button type="submit"
+          class="inline-flex items-center gap-2 rounded-xl bg-red-500 text-white px-3 py-2 text-sm font-medium hover:bg-gray-800">Filtrar</button>
+      </section>
+    </form>
+
+    <div class="columns-1 sm:columns-2 md:columns-3 lg:columns-4 gap-4 space-y-4">
+
+      <% images.forEach(img=> { %>
+
+        <div class="bg-white rounded-lg shadow-md overflow-hidden break-inside-avoid">
+
+          <a href="<%= img.destinationLink %>" target="_blank">
+            <img src="/static/uploads/<%= img.url %>" alt="<%= img.title %>" class="w-full h-auto object-cover">
+          </a>
+
+          <div class="p-4">
+
+            <h3 class="text-lg font-bold text-gray-800 mb-1">
+              <%= img.title %>
+            </h3>
+
+            <p class="text-sm text-gray-600 mb-3">Por: <%= img.usuario.name %>
+            </p>
+
+            <div class="vote-area flex items-center space-x-3">
+
+
+
+              <% const thumbsUp=img.Vote.filter(v=> v.value === 1).length %>
+                <form action="/votes" method="POST" class="inline-block">
+                  <input type="hidden" name="imageId" value="<%= img.id %>">
+                  <input type="hidden" name="voto" value="up">
+                  <button type="submit" class="text-sm text-blue-500 hover:text-blue-700 transition font-medium">👍 <%=
+                      thumbsUp %></button>
+                </form>
+                <% const thumbsDown=img.Vote.filter(v=> v.value === -1).length %>
+                  <form action="/votes" method="POST" class="inline-block">
+                    <input type="hidden" name="imageId" value="<%= img.id %>">
+                    <input type="hidden" name="voto" value="down">
+                    <button type="submit" class="text-sm text-red-500 hover:text-red-700 transition font-medium">👎 <%=
+                        thumbsDown %></button>
+                  </form>
+            </div>
+          </div>
+        </div>
+        <% }) %>
+
+    </div>
+    <!-- pag -->
+       <div class="flex items-center justify-between px-4 py-3 border-t bg-gray-50">
+                <p class="text-sm text-gray-600">Showing <span class="font-medium">
+                        <%=imagemInicial<1?1:imagemInicial+1%>–<%=imagemFinal<totalImagens?imagemFinal:totalImagens%>
+                    </span> of <span class="font-medium">
+                        <%= totalImagens %>
+                    </span> Images</p>
+                <nav class="inline-flex items-center gap-1">
+                    <%if(paginaAtual> 1) { %> <a
+                            href="/images/main/?page=<%=paginaAtual - 1 %>&sort=<%= filtro.sort%>"
+                            class="rounded-xl border px-3 py-1.5 text-sm hover:bg-red-100">Previous</a>
+
+                        <% } %>
+                            <%for(let i=1; i<=totalDePaginas; i++) { %>
+                                <a href="/images/main/?page=<%=i%>&sort=<%= filtro.sort%>"
+                                    class="rounded-xl px-3 py-1.5 text-sm <%if (i === paginaAtual) { %> bg-red-500 text-white <%} else {%> hover:bg-red-100<%}%>">
+                                    <%= i%>
+                                </a>
+                                <% } %> 
+
+                                    <%if(paginaAtual < totalDePaginas) { %> <a
+                                            href="/images/main/?page=<%=paginaAtual + 1 %>&sort=<%= filtro.sort%>"
+                                            class="rounded-xl border px-3 py-1.5 text-sm hover:bg-red-100">Next</a>
+                                        <% } %>
+                </nav>
+            </div>
+  </main>
+
+</body>
+
+</html>

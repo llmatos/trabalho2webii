@@ -1,2 +1,10 @@
 node_modules/
 teste.js
+/src/generated/prisma
+.env
+prisma/*.db
+prisma/*.db-journal
+public/uploads/*
+!public/uploads/.gitkeep
+.DS_Store
+Thumbs.db

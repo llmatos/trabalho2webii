@@ -11,8 +11,8 @@ export function logMiddleware(req, res, next) {
     const body = req.body;
     if (body && Object.keys(body).length > 0){
         const bodyParaLogar = {...body}
-        if (bodyParaLogar.senha) {
-            bodyParaLogar.senha = '********';
+        if (bodyParaLogar.password) {
+            bodyParaLogar.password = '********';
         }
 
         console.log(' Payload:', JSON.stringify(bodyParaLogar))

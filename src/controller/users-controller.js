@@ -1,55 +1,7 @@
-import { Temporal } from "@js-temporal/polyfill";
-import { findById, inserir, remover, select, updateUser } from "../model/user-dao.js";
+import { findById, remover, select, updateUser } from "../model/user-dao.js";
 import { createObjectCsvWriter } from "csv-writer";
 
-// utilizando sem classe
 
-export function mostraListaUsuarios(req, res) {
-
-    const { busca, role, status, sort } = req.query;
-    const itensPorPagina = 5;
-    const paginaAtual = +req.query.page || 1;
-
-    let dadosOrdenados = select(busca, role, status, sort);
-
-
-    const totalUsers = dadosOrdenados.length;
-    const totalPaginas = Math.ceil(totalUsers / itensPorPagina);
-    const skip = (paginaAtual - 1) * itensPorPagina;
-    const dadosPaginados = dadosOrdenados.slice(skip, skip + itensPorPagina)
-    const userInicial = skip;
-    const userFinal = skip + itensPorPagina;
-
-    res.render('users-lista', {
-        dadosFiltrados: dadosPaginados,
-        totalDePaginas: totalPaginas,
-        paginaAtual: paginaAtual,
-        totalUsuarios: totalUsers,
-        filtros: { busca, role, status, sort },
-        userInicial, userFinal
-
-    });
-}
-
-export function criarUser(req, res) {
-    const aluno = req.body;
-    console.log({ body: req.body });
-    aluno.createdAt = Temporal.Now.plainDateISO().toString();
-    inserir(aluno);
-    res.redirect('/');
-}
-
-export function createUserForm(req, res) {
-    res.render('create-user')
-}
-
-
-
-// export function encontrarUser(req, res) {
-
-//     res.render('edit-user', {user});
-
-// }
 
 export function editUserForm(req, res) {
     const { id } = req.params;
@@ -124,3 +76,7 @@ export async function exportUsers(req, res) {
     }
 
 }
+
+
+
+

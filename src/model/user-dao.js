@@ -1,4 +1,13 @@
-import db from '../config/db.js'
+import db from '../config/db.js';
+import { PrismaClient } from "@prisma/client"; 
+
+
+const prisma = new PrismaClient(
+  {
+    log: ['query', 'info', 'warn', 'error'],
+  }
+
+);
 
 export function select(busca, role, status, sort) {
     const stm = db.prepare('SELECT * FROM users');
@@ -28,16 +37,27 @@ export function select(busca, role, status, sort) {
     return dadosOrdenados;
 }
 
-export function inserir(user) {
-    const stm = db.prepare(`INSERT INTO users (name, username, email, role, status, password) VALUES (?,?,?,?,?, ?);`);
-    const result = stm.run(user.name, user.username, user.email, user.role, user.status, user.password);
-    return result.lastID;
+export async function inserir(name, email, password) {
+  try {
+     const user = await prisma.usuario.create({
+    data: {
+        name,
+        email,
+        password
+    }
+   });
+   console.log(user);
+    return user;
+  } catch (error) {
+    console.error("Erro ao inserir usuário:", error);
+    throw new Error("Não foi possivel cadastrar o usuário");    
+  }
 }
 
 export function remover(id) {
    const stmt = db.prepare('DELETE FROM users WHERE id = ?;')
    const result = stmt.run(id);
-   return result.changes;
+   return result.changes; 
 }
 
 
@@ -55,9 +75,9 @@ export function updateUser(id, user) {
     
 }
 
-export function findByEmail(email) {
-    const stm = db.prepare('SELECT * FROM users WHERE email = ?');
-    const result = stm.get(email);
-    console.log(result);
-    return result;
+export async function findByEmail(email) {
+    const user = await prisma.usuario.findUnique({
+        where: { email }
+    });
+    return user;
 }
